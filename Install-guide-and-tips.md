@@ -1,6 +1,3 @@
-Русская версия ниже.
-For russian version see below.
-
 # README
 Octoshell - access management system for HPC centers. This project is based on Ruby on Rails framework(5.2)
 Working production: https://users.parallel.ru/
