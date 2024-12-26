@@ -23,3 +23,4 @@
 block_member
 
 ## Процедура add_member
+```sudo /usr/octo/add_user <cluster_login> <cluster_group>```
