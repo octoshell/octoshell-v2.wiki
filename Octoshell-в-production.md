@@ -33,19 +33,20 @@ sudo -u postgres bash -c "psql -c \"CREATE USER octo WITH PASSWORD '!password!';
    веб-приложения, юниты формата *-sidekiq за работу фоновых процессов. В домашнюю директорию добавлены
    скрипты exec-all.sh <сommand: start, enable etc.> и restart-all.sh для удобства работы с юнитами.  
 1. На целевом сервере:
-  1. sudo loginctl enable-linger octo обеспечит возможность существования процессов без активных сессий пользователя.
-  1. Заполнить сведения о почтовом сервере в  ~/www/octoshell2/current/config/secrets.yml, под ключом email, и доменное имя в base_host
-  1. cd ~/www/octoshell2/current/
-  1. Отправить тестовое письмо и убедиться, что оно пришло: EMAIL="your_email@mail.ru" bundle exec rails admin:test_email
-  1. Скопировать и отредактировать сгенерированный конфиг nginx, т.к.  по-умолчанию конфиг настроен на работу на 80 порту, но над этим nginx есть ещё один прокси, в котором есть сертификаты для tls.  sudo cp  deploy/nginx_octo /etc/nginx/sites-enabled/. Не забудьте поменять порт или удалить /etc/nginx/default. Обратите внимание на параметры proxy_set_header Host в случае если в хосте порт не 80.
-  1. Пользователю-владельцу процесса nginx необходимо обеспечить доступ к файлам проекта для отдачи статических файлов, доступа к сокету. Можно добавить пользователя в группу octo sudo usermod -a -G octo  www-data и chmod g+x ~
-  1. sudo systemctl restart nginx
-  1. ~/exec-all.sh enable поставит сервисы на автозапуск.
-  1. ~/exec-all.sh start запустит сервисы.
-  1. Зарегистрируйтесь в Octoshell
-  1. Сделайте суперадмином пользователя с помощью EMAIL="your_email@mail.ru" bundle exec rails admin:add_user
-  1. Создайте пользователя bundle exec rails support:create_bot 'your_password'
-  1. Для мониторинга ошибок Honeybadger отредактируйте файл ~/www/octoshell2/current/config/honeybadger.yml, поместив туда ключ из сервиса.
+    1. sudo loginctl enable-linger octo обеспечит возможность существования процессов без активных сессий пользователя.
+    1. Заполнить сведения о почтовом сервере в  ~/www/octoshell2/current/config/secrets.yml, под ключом email, и доменное имя в base_host
+    1. cd ~/www/octoshell2/current/
+    1. Отправить тестовое письмо и убедиться, что оно пришло: EMAIL="your_email@mail.ru" bundle exec rails admin:test_email
+    1. Скопировать и отредактировать сгенерированный конфиг nginx, т.к.  по-умолчанию конфиг настроен на работу на 80 порту, но над этим nginx есть ещё один прокси, в котором есть сертификаты для tls.  sudo cp  deploy/nginx_octo /etc/nginx/sites-enabled/. Не забудьте поменять порт или удалить /etc/nginx/default. Обратите внимание на параметры proxy_set_header Host в случае если в хосте порт не 80.
+    1. Пользователю-владельцу процесса nginx необходимо обеспечить доступ к файлам проекта для отдачи статических файлов, доступа к сокету. Можно добавить пользователя в группу octo sudo usermod -a -G octo  www-data и chmod g+x ~
+    1. sudo systemctl restart nginx
+    1. ~/exec-all.sh enable поставит сервисы на автозапуск.
+    1. ~/exec-all.sh start запустит сервисы.
+    1. Зарегистрируйтесь в Octoshell
+    1. Сделайте суперадмином пользователя с помощью EMAIL="your_email@mail.ru" bundle exec rails admin:add_user
+    1. Создайте пользователя bundle exec rails support:create_bot 'your_password'
+    1. Для мониторинга ошибок Honeybadger отредактируйте файл ~/www/octoshell2/current/config/honeybadger.yml, поместив туда ключ из сервиса.
+
 
 
 # Синхронизация с кластерами
