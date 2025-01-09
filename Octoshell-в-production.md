@@ -40,8 +40,8 @@
     1. Скопировать и отредактировать сгенерированный конфиг nginx, т.к.  по-умолчанию конфиг настроен на работу на 80 порту, но над этим nginx есть ещё один прокси, в котором есть сертификаты для tls.  ```sudo cp  deploy/nginx_octo /etc/nginx/sites-enabled/```. Не забудьте поменять порт или удалить /etc/nginx/default. Обратите внимание на параметры proxy_set_header Host в случае если в хосте порт не 80.
     1. Пользователю-владельцу процесса nginx необходимо обеспечить доступ к файлам проекта для отдачи статических файлов, доступа к сокету. Можно добавить пользователя в группу octo ```sudo usermod -a -G octo  www-data``` и ```chmod g+x ~```
     1. ```sudo systemctl restart nginx```
-    1. ```~/exec-all.sh``` enable поставит сервисы на автозапуск.
-    1. ```~/exec-all.sh``` start запустит сервисы.
+    1. ```~/exec-all.sh enable``` поставит сервисы на автозапуск.
+    1. ```~/exec-all.sh start``` запустит сервисы.
     1. Зарегистрируйтесь в Octoshell
     1. Сделайте суперадмином пользователя с помощью ```EMAIL="your_email@mail.ru" bundle exec rails admin:add_user```
     1. Создайте пользователя ```bundle exec rails support:create_bot[your_password]```
