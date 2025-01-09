@@ -33,7 +33,7 @@
    веб-приложения, юниты формата *-sidekiq за работу фоновых процессов. В домашнюю директорию добавлены
    скрипты exec-all.sh <сommand: start, enable etc.> и restart-all.sh для удобства работы с юнитами.  
 1. На целевом сервере:
-    1. ```sudo loginctl enable-linger``` octo обеспечит возможность существования процессов без активных сессий пользователя.
+    1. ```sudo loginctl enable-linger octo``` обеспечит возможность существования процессов без активных сессий пользователя.
     1. Заполнить сведения о почтовом сервере в  ~/www/octoshell2/current/config/secrets.yml, под ключом email, и доменное имя в base_host
     1. ```cd ~/www/octoshell2/current/```
     1. Отправить тестовое письмо и убедиться, что оно пришло: ```EMAIL="your_email@mail.ru" bundle exec rails admin:test_email```
