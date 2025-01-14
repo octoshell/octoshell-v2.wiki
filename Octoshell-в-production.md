@@ -55,9 +55,9 @@
     1. ```~/exec-all.sh start``` запустит сервисы.
     1. Зарегистрируйтесь в Octoshell
     1. Сделайте суперадмином пользователя с помощью ```EMAIL="your_email@mail.ru" bundle exec rails admin:add_user```
-    1. Создайте пользователя ```bundle exec rails support:create_bot[your_password]```
+    1. Создайте пользователя для оповещений через техподдержку ```bundle exec rails support:create_bot[your_password]```
     1. Для мониторинга ошибок Honeybadger отредактируйте файл ~/www/octoshell2/current/config/honeybadger.yml, поместив туда ключ из сервиса.
-    1. Необходимо настроить ротация логов /home/octo/www/octoshell2/current
+    1. Необходимо настроить ротация логов /home/octo/www/octoshell2/current/log
     1. Настройте бэкап базы данных new_octoshell и файлов пользователей: public/images/, public/uploads/ и secured_uploads
 # Синхронизация с кластерами
 Синхронизация проекта запускается как автоматически после наступления событий в системе (при блокировке и разблокировке пользователя, при изменении публичных ключей в Octoshell, при изменении статуса проекта, при одобрении поручительства), так и вручную после нажатия кнопки "синхронизировать проект" на странице проекта в кабинете администратора.  
