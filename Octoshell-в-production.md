@@ -37,7 +37,7 @@
    1. Скопировать папку deploy (https://github.com/octoshell/octoshell-v2/tree/master/deploy) и перейти в неё.
    1. Установить менеджер пакетов: ```gem install bundler:2.1.4```
    1. Установить пакеты для mina: ```bundle install```
-   1. В переменных окружения будут записаны необходимые сведения для развертывания. Отредактируйте example_env.sample и выполните source example_env.sample.
+   1. В переменных окружения будут записаны необходимые сведения для развертывания. Отредактируйте example_env.sample и выполните ```source example_env.sample```.
    1. bundle exec mina setup создаст пустые (пока) файлы в поддиректории shared
    1. bundle exec mina first_deploy  создаст новую директорию,
    сделает символические ссылки на файлы в shared, сгенерирует настройки, заполнит базу данных группами пользователей, их правами доступа,
