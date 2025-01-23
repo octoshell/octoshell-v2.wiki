@@ -21,7 +21,7 @@
 Ниже приведена последовательность действий, которая позволяет развернуть Octoshell примерно в такой же конфигурации, какая используется в СКЦ МГУ. Управление сервисами осуществляется через systemd user-units, проект устанавливается в домашнюю директорию пользователя octo. Развертывание осуществляется с помощью инструмента mina,
 который каждый релиз предлагает хранить в соответствующей директории, а текущий релиз в директории current. В папке shared будут храниться загружаемые пользователями статические файлы и настройки, в том числе секретные. Установка тестировалась на Debian 12.
 
-1. ```sudo apt-get install -y git curl wget build-essential libssl-dev libreadline-dev zlib1g-dev sudo yarnpkg libpq-dev redis-server redis-tools postgresql postgresql-server-dev-all nginx```
+1. ```sudo apt-get install -y git curl wget build-essential libssl-dev libreadline-dev zlib1g-dev sudo yarnpkg libpq-dev redis-server redis-tools postgresql postgresql-server-dev-all nginx imagemagick```
 1. ```systemctl enable redis; systemctl enable postgresql; systemctl start redis; systemctl start postgresql```
 1. Установить менеджер версий Ruby под пользователем octo.
 ``` curl https://raw.githubusercontent.com/rbenv/rbenv-installer/master/bin/rbenv-installer | bash ```
